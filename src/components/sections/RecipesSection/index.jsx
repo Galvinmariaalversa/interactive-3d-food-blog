@@ -1,0 +1,180 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { RECIPES, RECIPE_CATEGORIES } from '../../../data/recipes'
+import { RecipeCard } from '../../recipes/RecipeCard'
+import { RecipeDetails } from '../../recipes/RecipeDetails'
+import { FloatingIngredient } from '../../shared/FloatingIngredient'
+
+gsap.registerPlugin(ScrollTrigger)
+
+export function RecipesSection({ reducedMotion = false }) {
+  const sectionRef = useRef(null)
+  const [activeCategory, setActiveCategory] = useState('All Recipes')
+  const [selectedRecipe, setSelectedRecipe] = useState(null)
+
+  const filteredRecipes = useMemo(() => {
+    if (activeCategory === 'All Recipes') return RECIPES
+    return RECIPES.filter(
+      (r) => r.category === activeCategory || r.tags?.includes(activeCategory)
+    )
+  }, [activeCategory])
+
+  const featuredRecipe =
+    activeCategory === 'All Recipes'
+      ? filteredRecipes.find((r) => r.featured) || filteredRecipes[0]
+      : null
+
+  const gridRecipes = featuredRecipe
+    ? filteredRecipes.filter((r) => r.id !== featuredRecipe.id)
+    : filteredRecipes
+
+  // Section scroll-triggered heading reveal
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return
+    const ctx = gsap.context(() => {
+      gsap.from('.recipes-reveal', {
+        y: 34,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 78%',
+          once: true,
+        },
+      })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [reducedMotion])
+
+  // Refresh subtle stagger on category change
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.recipe-grid-item',
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, stagger: 0.06, ease: 'power2.out', clearProps: 'transform' }
+      )
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [activeCategory, reducedMotion])
+
+  return (
+    <section
+      id="recipes"
+      ref={sectionRef}
+      aria-labelledby="recipes-heading"
+      className="relative z-30 overflow-hidden bg-[#241F1C] px-6 pb-24 pt-12 sm:px-10 sm:pt-14 md:pb-28 md:pt-16 lg:px-16 xl:px-24"
+    >
+      {/* Floating decorative ingredients (2.5D depth parallax) */}
+      <FloatingIngredient
+        src="/assets/images/basil-1.webp"
+        speed={-70}
+        rotate={22}
+        reducedMotion={reducedMotion}
+        className="absolute -right-6 top-20 hidden w-28 opacity-45 lg:block xl:w-36"
+      />
+      <FloatingIngredient
+        src="/assets/images/tomato-half-1.webp"
+        speed={-95}
+        rotate={-24}
+        reducedMotion={reducedMotion}
+        className="absolute left-6 top-[46%] hidden w-20 opacity-40 xl:block"
+      />
+      <FloatingIngredient
+        src="/assets/images/basil-3.webp"
+        speed={-55}
+        rotate={-18}
+        reducedMotion={reducedMotion}
+        className="absolute bottom-24 right-10 hidden w-24 opacity-40 lg:block"
+      />
+
+      <div className="relative mx-auto max-w-[1440px]">
+        {/* Section header */}
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="recipes-reveal text-[11px] font-medium uppercase tracking-[0.26em] text-[#F28C45]">
+              Seasonal Recipe Collection
+            </p>
+            <h2
+              id="recipes-heading"
+              className="recipes-reveal mt-3 font-editorial text-4xl font-bold leading-[1.08] tracking-[-0.02em] text-[#F8F1E7] sm:text-5xl lg:text-[3.4rem]"
+            >
+              Discover Your Next{' '}
+              <span className="italic text-[#F28C45]">Favorite Dish</span>
+            </h2>
+            <p className="recipes-reveal mt-4 max-w-xl text-base leading-relaxed text-[#F8F1E7]/74">
+              From comforting classics to exciting new flavors, find recipes that
+              bring joy to every meal.
+            </p>
+          </div>
+          <p className="recipes-reveal text-xs font-medium uppercase tracking-[0.2em] text-[#DCC8AD]/65">
+            {filteredRecipes.length}{' '}
+            {filteredRecipes.length === 1 ? 'Recipe' : 'Recipes'} Available
+          </p>
+        </div>
+
+        {/* Category Filter Pills (touch-friendly horizontal scroll on small screens) */}
+        <div
+          role="tablist"
+          aria-label="Filter recipes by category"
+          className="recipes-reveal mt-10 flex gap-2.5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:flex-wrap"
+        >
+          {RECIPE_CATEGORIES.map((category) => {
+            const active = activeCategory === category
+            return (
+              <button
+                key={category}
+                role="tab"
+                type="button"
+                aria-selected={active}
+                onClick={() => setActiveCategory(category)}
+                className={`shrink-0 cursor-pointer rounded-full border px-5 py-2.5 text-[13px] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C45] ${
+                  active
+                    ? 'border-[#F28C45] bg-[#F28C45] text-[#F8F1E7] shadow-[0_8px_22px_rgba(242,140,69,0.3)]'
+                    : 'border-[#F8F1E7]/14 bg-[#30251F]/40 text-[#F8F1E7]/78 hover:border-[#F28C45]/50 hover:text-[#F8F1E7]'
+                }`}
+              >
+                {category}
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Featured Recipe Showcase */}
+        {featuredRecipe && (
+          <div className="recipes-reveal mt-12">
+            <RecipeCard
+              recipe={featuredRecipe}
+              featured
+              onSelect={setSelectedRecipe}
+              reducedMotion={reducedMotion}
+            />
+          </div>
+        )}
+
+        {/* Responsive Recipe Grid */}
+        <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {gridRecipes.map((recipe) => (
+            <div key={recipe.id} className="recipe-grid-item flex">
+              <RecipeCard
+                recipe={recipe}
+                onSelect={setSelectedRecipe}
+                reducedMotion={reducedMotion}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Interactive Recipe Details Modal */}
+      <RecipeDetails
+        recipe={selectedRecipe}
+        onClose={() => setSelectedRecipe(null)}
+      />
+    </section>
+  )
+}

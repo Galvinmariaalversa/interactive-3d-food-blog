@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --color-orange: #F28C45;
+  --color-cream: #F8F1E7;
+  --color-brown: #30251F;
+  --color-charcoal: #292624;
+  --color-basil: #72913A;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-charcoal);
+    color: var(--color-cream);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-charcoal);
+    color: var(--color-cream);
+    overflow-x: clip;
+  }
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+.font-sans-ui {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom subtle scroll indicator animations */
+@keyframes scroll-wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(6px);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@keyframes chevron-pulse {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-wheel {
+  animation: scroll-wheel 1.8s ease-in-out infinite;
+}
+
+.animate-chevron-1 {
+  animation: chevron-pulse 1.8s ease-in-out infinite;
+}
+
+.animate-chevron-2 {
+  animation: chevron-pulse 1.8s ease-in-out 0.22s infinite;
+}
+
+/* Animated navbar underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: #F28C45;
+  border-radius: 9999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Subtle warm film grain texture overlay */
+.hero-vignette {
+  background:
+    radial-gradient(ellipse 85% 75% at 62% 48%, rgba(41, 38, 36, 0) 0%, rgba(41, 38, 36, 0.22) 65%, rgba(25, 22, 20, 0.58) 100%),
+    linear-gradient(90deg, rgba(28, 24, 21, 0.62) 0%, rgba(28, 24, 21, 0.26) 44%, rgba(28, 24, 21, 0) 68%),
+    linear-gradient(180deg, rgba(25, 22, 20, 0.42) 0%, rgba(25, 22, 20, 0) 22%, rgba(25, 22, 20, 0) 76%, rgba(25, 22, 20, 0.62) 100%);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-wheel,
+  .animate-chevron-1,
+  .animate-chevron-2 {
+    animation: none !important;
+  }
+}
+
+/* Smooth glass styling for overlays */
+.editorial-glass {
+  background: rgba(34, 30, 27, 0.86);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(248, 241, 231, 0.12);
+}
