@@ -48,15 +48,14 @@ export function Hero({
     }
   }, [hasWebGL, onProgress, onReady])
 
-  // Smooth scrolling with Lenis synchronized to GSAP ScrollTrigger
+  // Smooth scrolling with Lenis on desktop/wheel devices; native momentum touch scroll on mobile
   useEffect(() => {
-    if (reducedMotion) return
+    if (reducedMotion || isMobile) return
 
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.6,
     })
     lenisRef.current = lenis
 
@@ -73,7 +72,7 @@ export function Hero({
       lenis.destroy()
       lenisRef.current = null
     }
-  }, [reducedMotion])
+  }, [reducedMotion, isMobile])
 
   // GSAP ScrollTrigger timeline across the 300vh pinned hero container
   useEffect(() => {
@@ -97,7 +96,10 @@ export function Hero({
           }
           if (finalGroupRef.current) {
             finalGroupRef.current.style.opacity = String(scrollState.finalTextOpacity)
-            finalGroupRef.current.style.transform = `translate3d(0, calc(-50% + ${scrollState.finalTextY}px), 0)`
+            const yOffset = isMobile
+              ? `translate3d(0, ${scrollState.finalTextY}px, 0)`
+              : `translate3d(0, calc(-50% + ${scrollState.finalTextY}px), 0)`
+            finalGroupRef.current.style.transform = yOffset
             finalGroupRef.current.style.pointerEvents =
               scrollState.finalTextOpacity > 0.35 ? 'auto' : 'none'
           }
@@ -106,7 +108,7 @@ export function Hero({
     }, wrapperRef)
 
     return () => ctx.revert()
-  }, [onStageChange])
+  }, [onStageChange, isMobile])
 
   // Expose programmatic stage jumper for ScrollIndicator dots
   useEffect(() => {
@@ -147,11 +149,10 @@ export function Hero({
       id="hero"
       ref={wrapperRef}
       aria-label="FoodBlog Interactive 3D Hero"
-      className="relative w-full min-h-[100vh]"
-      style={{ height: '300vh' }}
+      className="relative w-full min-h-[100svh] h-[220vh] md:h-[300vh]"
     >
-      {/* Sticky Full-Viewport 3D Canvas Stage (text & indicators scroll cleanly away with the canvas) */}
-      <div className="sticky top-0 h-[100vh] w-full overflow-hidden bg-[#292624]">
+      {/* Sticky Full-Viewport 3D Canvas Stage (svh prevents mobile address-bar jitter) */}
+      <div className="sticky top-0 h-[100svh] md:h-[100vh] w-full overflow-hidden bg-[#292624]">
         {hasWebGL ? (
           <FoodScene
             pointerTargetRef={pointerTargetRef}

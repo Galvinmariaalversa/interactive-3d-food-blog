@@ -310,14 +310,14 @@ export function FloatingIngredients({
     const settle = scrollState.settle
     const steamInt = scrollState.steamIntensity
 
-    const mobShiftX = isMobile ? -1.45 : 0
-    const mobShiftY = isMobile ? 0.3 : 0
+    const mobShiftX = isMobile ? -1.42 : 0
+    const mobShiftY = isMobile ? -0.42 : 0
 
     // 1. Spaghetti Swirl — rises & spirals in Stage 2, settles into skillet in Stage 3-4
     if (spaghettiRef.current) {
       const floatY = reducedMotion ? 0 : Math.sin(t * 1.25 + 0.4) * 0.09
-      const baseSpagX = (isMobile ? 0.15 : 1.72) + smoothPointer.current.x * 0.26
-      const baseSpagY = (isMobile ? 0.65 : 0.72) + floatY + smoothPointer.current.y * 0.15
+      const baseSpagX = (isMobile ? 0.08 : 1.72) + smoothPointer.current.x * 0.26
+      const baseSpagY = (isMobile ? -0.05 : 0.72) + floatY + smoothPointer.current.y * 0.15
       spaghettiRef.current.position.set(
         baseSpagX - cook * (isMobile ? 0.05 : 0.32) - settle * (isMobile ? 0.05 : 0.28),
         baseSpagY + explode * 0.68 - cook * 0.34 - settle * 1.38,

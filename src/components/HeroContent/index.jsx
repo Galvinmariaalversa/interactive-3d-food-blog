@@ -74,16 +74,21 @@ export function HeroContent({
   }, [reducedMotion])
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-20 flex items-center">
-      <div className="mx-auto w-full max-w-[1680px] px-6 sm:px-10 lg:px-16 xl:px-24">
+    <div className="pointer-events-none absolute inset-0 z-20 flex items-start md:items-center">
+      {/* Subtle mobile top scrim so headline stays crisp above the 3D scene */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[56%] bg-gradient-to-b from-[#1f1a17]/82 via-[#1f1a17]/48 to-transparent md:hidden"
+      />
+      <div className="relative mx-auto w-full max-w-[1680px] px-5 sm:px-10 lg:px-16 xl:px-24">
         {/* Stage 1 Intro Hero Copy */}
         <div
           ref={introGroupRef}
-          className="pointer-events-auto max-w-[540px] pb-16 pt-12 md:pb-8 lg:max-w-[600px] lg:pt-8 will-change-transform"
+          className="pointer-events-auto max-w-[540px] pt-22 pb-6 sm:pt-28 md:pb-8 md:pt-8 lg:max-w-[600px] will-change-transform"
         >
           <div ref={revealContainerRef}>
             {/* Eyebrow */}
-            <p className="hero-stagger mb-5 flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.26em] text-[#F8F1E7]/78 sm:text-[12px]">
+            <p className="hero-stagger mb-3.5 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.24em] text-[#F8F1E7]/82 sm:mb-5 sm:gap-2.5 sm:text-[12px] sm:tracking-[0.26em]">
               <span>Recipes</span>
               <span className="h-1 w-1 rounded-full bg-[#F28C45]" />
               <span>Stories</span>
@@ -92,7 +97,7 @@ export function HeroContent({
             </p>
 
             {/* Main Headline */}
-            <h1 className="font-editorial text-[2.75rem] font-bold leading-[1.06] tracking-[-0.02em] text-[#F8F1E7] sm:text-[3.5rem] lg:text-[4.25rem] xl:text-[4.75rem]">
+            <h1 className="font-editorial text-[2.35rem] font-bold leading-[1.06] tracking-[-0.02em] text-[#F8F1E7] sm:text-[3.25rem] lg:text-[4.25rem] xl:text-[4.75rem]">
               <span className="hero-stagger block">A Food Blog</span>
               <span className="hero-stagger block">for Curious</span>
               <span className="hero-stagger block">
@@ -144,16 +149,16 @@ export function HeroContent({
             </h1>
 
             {/* Description */}
-            <p className="hero-stagger mt-7 max-w-[420px] text-[15px] leading-[1.68] text-[#F8F1E7]/82 sm:text-[16.5px]">
+            <p className="hero-stagger mt-4 max-w-[330px] text-[14px] leading-[1.6] text-[#F8F1E7]/85 sm:mt-7 sm:max-w-[420px] sm:text-[16.5px] sm:leading-[1.68]">
               Discover delicious recipes, food stories, and cooking tips — all in
               one flavorful place.
             </p>
 
             {/* CTAs */}
-            <div className="hero-stagger mt-8 flex flex-wrap items-center gap-4 sm:gap-5">
+            <div className="hero-stagger mt-5 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-5">
               <MagneticButton
                 onClick={onExploreRecipes}
-                className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-[#F28C45] px-7 py-3.5 text-[14.5px] font-semibold text-[#F8F1E7] shadow-[0_12px_30px_rgba(242,140,69,0.34)] transition-colors duration-200 hover:bg-[#f59a5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F1E7]"
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F28C45] px-5.5 py-3 text-[13.5px] font-semibold text-[#F8F1E7] shadow-[0_12px_30px_rgba(242,140,69,0.34)] transition-colors duration-200 hover:bg-[#f59a5a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F1E7] sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[14.5px]"
               >
                 <span>Explore Recipes</span>
                 <ArrowRight
@@ -179,7 +184,7 @@ export function HeroContent({
         <div
           ref={finalGroupRef}
           style={{ opacity: 0, transform: 'translateY(28px)' }}
-          className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 px-6 sm:px-10 lg:inset-x-auto lg:left-16 lg:max-w-[540px] lg:px-0 xl:left-24 will-change-transform"
+          className="pointer-events-none absolute inset-x-0 top-24 px-5 sm:top-28 sm:px-10 md:top-1/2 md:-translate-y-1/2 lg:inset-x-auto lg:left-16 lg:max-w-[540px] lg:px-0 xl:left-24 will-change-transform"
         >
           <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.26em] text-[#F28C45]">
             Final Dish

@@ -67,8 +67,8 @@ export function FryingPan({ pointerTargetRef, isMobile = false, reducedMotion = 
     }
   }, [geometry, shadowTexture])
 
-  const basePos = isMobile ? [0.1, -0.55, 0.45] : [1.88, -0.62, 0.45]
-  const baseScale = isMobile ? 0.78 : 0.94
+  const basePos = isMobile ? [0.05, -1.08, 0.45] : [1.88, -0.62, 0.45]
+  const baseScale = isMobile ? 0.72 : 0.94
 
   useFrame((state, rawDelta) => {
     if (!groupRef.current) return

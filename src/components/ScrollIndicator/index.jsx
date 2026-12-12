@@ -7,10 +7,10 @@ export function ScrollIndicator({ activeStage = 0, progress = 0, onSelectStage }
     <>
       {/* Right-side vertical 4-stage progress indicator */}
       <aside
-        className="pointer-events-auto absolute right-4 top-1/2 z-30 -translate-y-1/2 sm:right-6 md:right-8"
+        className="pointer-events-auto absolute right-2.5 top-[58%] z-30 -translate-y-1/2 sm:right-6 md:top-1/2 md:right-8"
         aria-label="Hero scroll stages"
       >
-        <div className="relative flex flex-col items-center gap-5 py-1">
+        <div className="relative flex flex-col items-center gap-3.5 py-1 md:gap-5">
           {/* Connecting thin vertical track */}
           <span
             aria-hidden="true"
