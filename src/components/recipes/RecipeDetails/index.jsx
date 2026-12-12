@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { X, Clock, ChefHat, Users, Check } from 'lucide-react'
 
 export function RecipeDetails({ recipe, onClose }) {
@@ -30,28 +31,32 @@ export function RecipeDetails({ recipe, onClose }) {
     }))
   }
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="recipe-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#14110F]/82 p-4 backdrop-blur-md sm:p-6"
+      data-lenis-prevent
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#14110F]/86 p-3 backdrop-blur-md sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-[#F8F1E7]/14 bg-[#26211E] shadow-[0_32px_80px_rgba(0,0,0,0.6)]"
+        data-lenis-prevent
+        className="relative max-h-[90svh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-[#F8F1E7]/14 bg-[#26211E] shadow-[0_32px_80px_rgba(0,0,0,0.65)]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close button */}
-        <button
-          ref={closeBtnRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Close recipe details"
-          className="absolute right-4 top-4 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F8F1E7]/20 bg-[#26211E]/85 text-[#F8F1E7] backdrop-blur transition-colors hover:border-[#F28C45] hover:bg-[#F28C45] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F1E7]"
-        >
-          <X className="h-4 w-4" />
-        </button>
+        {/* Sticky close button — always reachable above navbar on desktop & mobile */}
+        <div className="sticky top-0 z-30 flex justify-end p-3 -mb-14 pointer-events-none">
+          <button
+            ref={closeBtnRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Close recipe details"
+            className="pointer-events-auto flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#F8F1E7]/25 bg-[#1b1714]/90 text-[#F8F1E7] shadow-lg backdrop-blur transition-colors hover:border-[#F28C45] hover:bg-[#F28C45] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F1E7]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
 
         {/* Hero image header */}
         <div className="relative aspect-[16/9] max-h-[340px] w-full overflow-hidden bg-[#1b1714]">
@@ -149,6 +154,7 @@ export function RecipeDetails({ recipe, onClose }) {
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
