@@ -22,7 +22,6 @@ gsap.registerPlugin(ScrollTrigger)
 export function Hero({
   onStageChange,
   onExploreRecipes,
-  onWatchIntro,
   onProgress,
   onReady,
   scrollToStageRef,
@@ -32,9 +31,11 @@ export function Hero({
   const introGroupRef = useRef(null)
   const finalGroupRef = useRef(null)
   const lenisRef = useRef(null)
+  const tourTweenRef = useRef(null)
 
   const [activeStage, setActiveStage] = useState(0)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [isTourPlaying, setIsTourPlaying] = useState(false)
   const [hasWebGL] = useState(() => checkWebGLSupport())
 
   const { isMobile } = useViewport()
@@ -110,10 +111,81 @@ export function Hero({
     return () => ctx.revert()
   }, [onStageChange, isMobile])
 
+  // Stop cinematic auto-tour cleanly on manual user scroll/touch/wheel
+  const stopAutoTour = () => {
+    if (tourTweenRef.current) {
+      tourTweenRef.current.kill()
+      tourTweenRef.current = null
+    }
+    setIsTourPlaying(false)
+  }
+
+  useEffect(() => {
+    if (!isTourPlaying) return
+    const cancelOnInput = () => stopAutoTour()
+    window.addEventListener('wheel', cancelOnInput, { passive: true, once: true })
+    window.addEventListener('touchstart', cancelOnInput, { passive: true, once: true })
+    return () => {
+      window.removeEventListener('wheel', cancelOnInput)
+      window.removeEventListener('touchstart', cancelOnInput)
+    }
+  }, [isTourPlaying])
+
+  useEffect(() => {
+    return () => {
+      tourTweenRef.current?.kill()
+    }
+  }, [])
+
+  // Real cinematic auto-tour gliding smoothly through Stages 1 -> 2 -> 3 -> 4
+  const handleStartAutoTour = () => {
+    if (isTourPlaying) {
+      stopAutoTour()
+      return
+    }
+    const wrapper = wrapperRef.current
+    if (!wrapper) return
+    const scrollable = Math.max(1, wrapper.offsetHeight - window.innerHeight)
+    const startY = window.scrollY
+    const endY = wrapper.offsetTop + 0.94 * scrollable
+
+    // If user is already past the start of Stage 4, replay cleanly from Stage 1
+    const effectiveStart = startY >= endY - 40 ? wrapper.offsetTop : startY
+    if (effectiveStart !== startY) {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(effectiveStart, { immediate: true })
+      } else {
+        window.scrollTo(0, effectiveStart)
+      }
+    }
+
+    const proxy = { y: effectiveStart }
+    setIsTourPlaying(true)
+
+    const remainingRatio = Math.max(0.2, (endY - effectiveStart) / scrollable)
+    tourTweenRef.current = gsap.to(proxy, {
+      y: endY,
+      duration: reducedMotion ? 1.2 : Math.max(2.8, remainingRatio * 7.5),
+      ease: 'power1.inOut',
+      onUpdate: () => {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(proxy.y, { immediate: true })
+        } else {
+          window.scrollTo(0, proxy.y)
+        }
+      },
+      onComplete: () => {
+        tourTweenRef.current = null
+        setIsTourPlaying(false)
+      },
+    })
+  }
+
   // Expose programmatic stage jumper for ScrollIndicator dots
   useEffect(() => {
     if (!scrollToStageRef) return
     scrollToStageRef.current = (stageIndexOrObj) => {
+      stopAutoTour()
       const stage =
         typeof stageIndexOrObj === 'number'
           ? STAGES[stageIndexOrObj] || STAGES[0]
@@ -184,7 +256,8 @@ export function Hero({
           introGroupRef={introGroupRef}
           finalGroupRef={finalGroupRef}
           onExploreRecipes={onExploreRecipes}
-          onWatchIntro={onWatchIntro}
+          onWatchIntro={handleStartAutoTour}
+          isTourPlaying={isTourPlaying}
           reducedMotion={reducedMotion}
         />
 
@@ -193,6 +266,21 @@ export function Hero({
           progress={scrollProgress}
           onSelectStage={(stage) => scrollToStageRef?.current?.(stage)}
         />
+
+        {/* Minimal floating pause control while cinematic auto-tour is running */}
+        {isTourPlaying && (
+          <button
+            type="button"
+            onClick={stopAutoTour}
+            aria-label="Pause hero tour"
+            className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 cursor-pointer items-center gap-2.5 rounded-full border border-[#F28C45]/55 bg-[#241F1C]/86 px-5 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F1E7] shadow-[0_12px_30px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors hover:bg-[#F28C45]"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#F28C45] animate-pulse" />
+            <span>Playing Story Tour</span>
+            <span className="text-[#DCC8AD]/70">·</span>
+            <span>Pause</span>
+          </button>
+        )}
       </div>
     </section>
   )

@@ -10,7 +10,6 @@ import { SectionTransition } from './components/shared/SectionTransition'
 import {
   SearchOverlay,
   SubscribeModal,
-  WatchIntroModal,
 } from './components/Overlays'
 import { usePrefersReducedMotion } from './hooks/useParallax'
 
@@ -24,7 +23,6 @@ export default function App() {
 
   const [searchOpen, setSearchOpen] = useState(false)
   const [subscribeOpen, setSubscribeOpen] = useState(false)
-  const [introOpen, setIntroOpen] = useState(false)
 
   const scrollToStageRef = useRef(null)
   const scrollToSectionRef = useRef(null)
@@ -100,10 +98,6 @@ export default function App() {
     handleNavigateSection('recipes')
   }, [handleNavigateSection])
 
-  const handleJumpToStage = useCallback((stageIndex) => {
-    scrollToStageRef.current?.(stageIndex)
-  }, [])
-
   return (
     <main className="relative min-h-screen w-full bg-[#292624] text-[#F8F1E7]">
       <LoadingScreen progress={loadProgress} ready={sceneReady} />
@@ -119,7 +113,6 @@ export default function App() {
       {/* Protected Existing 3D Hero Section (unchanged visual, camera & timeline) */}
       <Hero
         onExploreRecipes={handleExploreRecipes}
-        onWatchIntro={() => setIntroOpen(true)}
         onProgress={setLoadProgress}
         onReady={handleReady}
         scrollToStageRef={scrollToStageRef}
@@ -142,11 +135,6 @@ export default function App() {
       {/* Existing Lightweight Overlays */}
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
       <SubscribeModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
-      <WatchIntroModal
-        open={introOpen}
-        onClose={() => setIntroOpen(false)}
-        onJumpToStage={handleJumpToStage}
-      />
     </main>
   )
 }

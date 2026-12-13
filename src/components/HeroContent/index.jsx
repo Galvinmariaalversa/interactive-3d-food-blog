@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Play, Pause } from 'lucide-react'
 import gsap from 'gsap'
 
 function MagneticButton({ children, className = '', onClick, type = 'button', ...props }) {
@@ -52,6 +52,7 @@ export function HeroContent({
   finalGroupRef,
   onExploreRecipes,
   onWatchIntro,
+  isTourPlaying = false,
   reducedMotion = false,
 }) {
   const revealContainerRef = useRef(null)
@@ -169,12 +170,23 @@ export function HeroContent({
 
               <MagneticButton
                 onClick={onWatchIntro}
+                aria-label={isTourPlaying ? 'Pause cinematic hero tour' : 'Play cinematic hero tour'}
                 className="group inline-flex cursor-pointer items-center gap-3 rounded-full py-2 pr-2 text-[14.5px] font-medium text-[#F8F1E7]/92 transition-colors duration-200 hover:text-[#F28C45] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C45]"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F1E7]/45 bg-[#292624]/35 backdrop-blur-sm transition-all duration-200 group-hover:border-[#F28C45] group-hover:bg-[#F28C45]/15">
-                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                <span
+                  className={`flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-200 ${
+                    isTourPlaying
+                      ? 'border-[#F28C45] bg-[#F28C45]/25 text-[#F28C45] shadow-[0_0_20px_rgba(242,140,69,0.4)]'
+                      : 'border-[#F8F1E7]/45 bg-[#292624]/35 group-hover:border-[#F28C45] group-hover:bg-[#F28C45]/15'
+                  }`}
+                >
+                  {isTourPlaying ? (
+                    <Pause className="h-3.5 w-3.5 fill-current" />
+                  ) : (
+                    <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                  )}
                 </span>
-                <span>Watch Intro</span>
+                <span>{isTourPlaying ? 'Pause Tour' : 'Play Tour'}</span>
               </MagneticButton>
             </div>
           </div>
