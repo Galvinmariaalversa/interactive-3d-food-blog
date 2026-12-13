@@ -53,12 +53,30 @@ export function TipsSection({ reducedMotion = false }) {
       aria-labelledby="tips-heading"
       className="relative z-30 overflow-hidden bg-[#221E1B] px-6 py-24 sm:px-10 md:py-32 lg:px-16 xl:px-24"
     >
+      {/* Interactive floating ingredients */}
+      <FloatingIngredient
+        src="/assets/images/basil-2.webp"
+        speed={-60}
+        rotate={-18}
+        drift="a"
+        reducedMotion={reducedMotion}
+        className="absolute left-3 top-14 w-14 opacity-30 sm:w-18 lg:left-8 lg:w-24 lg:opacity-42"
+      />
+      <FloatingIngredient
+        src="/assets/images/tomato-half-1.webp"
+        speed={-75}
+        rotate={22}
+        drift="b"
+        reducedMotion={reducedMotion}
+        className="absolute right-4 top-20 hidden w-16 opacity-38 md:block lg:right-10 lg:w-20"
+      />
       <FloatingIngredient
         src="/assets/images/pepper-grinder.webp"
         speed={-52}
         rotate={-5}
+        drift="soft"
         reducedMotion={reducedMotion}
-        className="absolute -right-2 bottom-16 hidden h-56 opacity-22 xl:block"
+        className="absolute -right-2 bottom-16 hidden h-56 opacity-26 xl:block"
       />
 
       <div className="relative mx-auto max-w-[1440px]">
@@ -165,13 +183,15 @@ export function TipsSection({ reducedMotion = false }) {
               </div>
 
               {/* Floating layered ingredient accent */}
-              <img
-                src={ACCENT_IMAGES[technique.accentLayer] || ACCENT_IMAGES.basil}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                className="pointer-events-none absolute -bottom-8 -right-6 hidden w-28 select-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.48)] transition-transform duration-500 sm:block lg:w-32"
-              />
+              <div className="pointer-events-none absolute -bottom-8 -right-6 hidden select-none sm:block ingredient-drift-a">
+                <img
+                  src={ACCENT_IMAGES[technique.accentLayer] || ACCENT_IMAGES.basil}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  className="w-28 drop-shadow-[0_18px_28px_rgba(0,0,0,0.48)] transition-transform duration-500 hover:scale-110 lg:w-32 pointer-events-auto cursor-pointer"
+                />
+              </div>
             </div>
           </div>
         </div>

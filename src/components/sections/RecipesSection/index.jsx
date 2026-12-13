@@ -69,27 +69,38 @@ export function RecipesSection({ reducedMotion = false }) {
       aria-labelledby="recipes-heading"
       className="relative z-30 overflow-hidden bg-[#241F1C] px-6 pb-24 pt-12 sm:px-10 sm:pt-14 md:pb-28 md:pt-16 lg:px-16 xl:px-24"
     >
-      {/* Floating decorative ingredients (2.5D depth parallax) */}
+      {/* Interactive floating decorative ingredients (ambient drift + scroll parallax + hover/tap spin) */}
       <FloatingIngredient
         src="/assets/images/basil-1.webp"
         speed={-70}
         rotate={22}
+        drift="a"
         reducedMotion={reducedMotion}
-        className="absolute -right-6 top-20 hidden w-28 opacity-45 lg:block xl:w-36"
+        className="absolute -right-4 top-14 w-16 opacity-40 sm:w-20 lg:-right-6 lg:top-20 lg:w-28 lg:opacity-55 xl:w-36"
+      />
+      <FloatingIngredient
+        src="/assets/images/tomato-whole.webp"
+        speed={-85}
+        rotate={-26}
+        drift="b"
+        reducedMotion={reducedMotion}
+        className="absolute left-3 top-[12%] w-12 opacity-35 sm:w-16 lg:left-6 lg:top-[46%] lg:w-20 lg:opacity-50"
       />
       <FloatingIngredient
         src="/assets/images/tomato-half-1.webp"
-        speed={-95}
-        rotate={-24}
+        speed={-62}
+        rotate={18}
+        drift="a"
         reducedMotion={reducedMotion}
-        className="absolute left-6 top-[46%] hidden w-20 opacity-40 xl:block"
+        className="absolute right-4 top-[54%] hidden w-16 opacity-45 md:block lg:w-20"
       />
       <FloatingIngredient
         src="/assets/images/basil-3.webp"
         speed={-55}
         rotate={-18}
+        drift="b"
         reducedMotion={reducedMotion}
-        className="absolute bottom-24 right-10 hidden w-24 opacity-40 lg:block"
+        className="absolute bottom-14 right-6 w-14 opacity-35 sm:w-20 lg:bottom-24 lg:right-10 lg:w-24 lg:opacity-50"
       />
 
       <div className="relative mx-auto max-w-[1440px]">

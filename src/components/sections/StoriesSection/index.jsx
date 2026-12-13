@@ -108,20 +108,38 @@ export function StoriesSection({ reducedMotion = false }) {
         }}
       />
 
-      {/* Decorative floating ingredients */}
+      {/* Interactive floating ingredients */}
       <FloatingIngredient
         src="/assets/images/tomato-whole.webp"
         speed={-80}
         rotate={-20}
+        drift="b"
         reducedMotion={reducedMotion}
-        className="absolute right-8 top-24 hidden w-20 opacity-35 lg:block"
+        className="absolute right-4 top-16 w-12 opacity-35 sm:w-16 lg:right-8 lg:top-24 lg:w-20 lg:opacity-45"
+      />
+      <FloatingIngredient
+        src="/assets/images/basil-1.webp"
+        speed={-68}
+        rotate={24}
+        drift="a"
+        reducedMotion={reducedMotion}
+        className="absolute left-3 top-[32%] hidden w-20 opacity-40 md:block lg:left-6 lg:w-24"
+      />
+      <FloatingIngredient
+        src="/assets/images/tomato-half-2.webp"
+        speed={-76}
+        rotate={-28}
+        drift="b"
+        reducedMotion={reducedMotion}
+        className="absolute right-4 top-[62%] hidden w-16 opacity-40 md:block lg:right-10 lg:w-20"
       />
       <FloatingIngredient
         src="/assets/images/basil-2.webp"
         speed={-65}
         rotate={20}
+        drift="a"
         reducedMotion={reducedMotion}
-        className="absolute bottom-40 left-8 hidden w-28 opacity-35 lg:block"
+        className="absolute bottom-20 left-4 w-16 opacity-35 sm:w-20 lg:bottom-40 lg:left-8 lg:w-28 lg:opacity-45"
       />
 
       <div className="relative mx-auto max-w-[1380px]">

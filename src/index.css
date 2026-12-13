@@ -72,6 +72,46 @@
   animation: chevron-pulse 1.8s ease-in-out 0.22s infinite;
 }
 
+/* Organic ambient drift & sway for interactive floating ingredients in below-hero sections */
+@keyframes ingredient-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(5deg);
+  }
+}
+
+@keyframes ingredient-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(4deg);
+  }
+  50% {
+    transform: translate3d(-7px, 12px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes ingredient-sway-soft {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(4px, -8px, 0) rotate(3deg);
+  }
+}
+
+.ingredient-drift-a {
+  animation: ingredient-drift-a 6.2s ease-in-out infinite;
+}
+
+.ingredient-drift-b {
+  animation: ingredient-drift-b 7.1s ease-in-out infinite;
+}
+
+.ingredient-sway-soft {
+  animation: ingredient-sway-soft 5.4s ease-in-out infinite;
+}
+
 /* Animated navbar underline */
 .nav-link {
   position: relative;
@@ -108,7 +148,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-scroll-wheel,
   .animate-chevron-1,
-  .animate-chevron-2 {
+  .animate-chevron-2,
+  .ingredient-drift-a,
+  .ingredient-drift-b,
+  .ingredient-sway-soft {
     animation: none !important;
   }
 }

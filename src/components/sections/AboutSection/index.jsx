@@ -69,20 +69,38 @@ export function AboutSection({ reducedMotion = false }) {
         }}
       />
 
-      {/* Settled decorative ingredients */}
+      {/* Settled interactive decorative ingredients */}
+      <FloatingIngredient
+        src="/assets/images/basil-1.webp"
+        speed={-48}
+        rotate={16}
+        drift="a"
+        reducedMotion={reducedMotion}
+        className="absolute right-6 top-16 w-14 opacity-30 sm:w-20 lg:right-14 lg:w-24 lg:opacity-42"
+      />
+      <FloatingIngredient
+        src="/assets/images/tomato-whole.webp"
+        speed={-58}
+        rotate={-20}
+        drift="b"
+        reducedMotion={reducedMotion}
+        className="absolute left-5 top-[42%] hidden w-16 opacity-35 md:block lg:left-10 lg:w-20"
+      />
       <FloatingIngredient
         src="/assets/images/kitchen-cloth.webp"
         speed={-28}
         rotate={-4}
+        drift="soft"
         reducedMotion={reducedMotion}
-        className="absolute -left-16 bottom-28 hidden w-64 opacity-28 lg:block"
+        className="absolute -left-16 bottom-28 hidden w-64 opacity-30 lg:block"
       />
       <FloatingIngredient
         src="/assets/images/parmesan-wedge.webp"
         speed={-34}
         rotate={5}
+        drift="soft"
         reducedMotion={reducedMotion}
-        className="absolute -right-8 bottom-36 hidden w-48 opacity-25 lg:block"
+        className="absolute -right-8 bottom-36 hidden w-48 opacity-28 lg:block"
       />
 
       <div className="relative mx-auto max-w-[1380px]">
