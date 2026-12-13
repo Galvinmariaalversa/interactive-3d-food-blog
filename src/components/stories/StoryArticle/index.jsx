@@ -47,7 +47,7 @@ export function StoryArticle({ story, onClose, onNextStory, nextStoryTitle }) {
         ref={scrollRef}
         onScroll={handleScroll}
         data-lenis-prevent
-        className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl border border-[#F8F1E7]/14 bg-[#26201C] shadow-[0_32px_85px_rgba(0,0,0,0.65)]"
+        className="editorial-scrollbar relative max-h-[90svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl border border-[#F8F1E7]/14 bg-[#26201C] shadow-[0_32px_85px_rgba(0,0,0,0.65)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Reading progress bar */}

@@ -42,7 +42,7 @@ export function RecipeDetails({ recipe, onClose }) {
     >
       <div
         data-lenis-prevent
-        className="relative max-h-[90svh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-[#F8F1E7]/14 bg-[#26211E] shadow-[0_32px_80px_rgba(0,0,0,0.65)]"
+        className="editorial-scrollbar relative max-h-[90svh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl border border-[#F8F1E7]/14 bg-[#26211E] shadow-[0_32px_80px_rgba(0,0,0,0.65)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky close button — always reachable above navbar on desktop & mobile */}

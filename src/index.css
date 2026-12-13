@@ -168,3 +168,27 @@
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(248, 241, 231, 0.12);
 }
+
+/* Dark custom scrollbar matching the editorial theme inside modals */
+.editorial-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 140, 69, 0.55) rgba(25, 21, 18, 0.4);
+}
+
+.editorial-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.editorial-scrollbar::-webkit-scrollbar-track {
+  background: rgba(25, 21, 18, 0.45);
+}
+
+.editorial-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(242, 140, 69, 0.55);
+  border-radius: 9999px;
+  border: 2px solid rgba(25, 21, 18, 0.45);
+}
+
+.editorial-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(242, 140, 69, 0.85);
+}

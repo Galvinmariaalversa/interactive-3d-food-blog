@@ -9,6 +9,7 @@ import {
 } from './components/Overlays'
 import { RecipeDetails } from './components/recipes/RecipeDetails'
 import { StoryArticle } from './components/stories/StoryArticle'
+import { STORIES } from './data/stories'
 import { usePrefersReducedMotion } from './hooks/useParallax'
 
 // Code-split below-the-fold sections so mobile boots faster while keeping the live 3D hero immediate
@@ -162,10 +163,18 @@ export default function App() {
         recipe={searchRecipe}
         onClose={() => setSearchRecipe(null)}
       />
-      <StoryArticle
-        story={searchStory}
-        onClose={() => setSearchStory(null)}
-      />
+      {(() => {
+        const idx = searchStory ? STORIES.findIndex((s) => s.id === searchStory.id) : -1
+        const nextStory = idx >= 0 ? STORIES[(idx + 1) % STORIES.length] : null
+        return (
+          <StoryArticle
+            story={searchStory}
+            onClose={() => setSearchStory(null)}
+            onNextStory={nextStory ? () => setSearchStory(nextStory) : undefined}
+            nextStoryTitle={nextStory?.title}
+          />
+        )
+      })()}
     </main>
   )
 }

@@ -48,10 +48,14 @@ function KitchenBackground({ pointerTargetRef, reducedMotion = false }) {
 function ProgressBridge({ onProgress, onReady }) {
   const { progress, active } = useProgress()
   useEffect(() => {
-    onProgress?.(progress)
-    if (!active && progress >= 100) {
-      onReady?.()
-    }
+    // Defer parent state updates off the render phase so sibling useTexture calls never trigger warnings
+    const id = window.requestAnimationFrame(() => {
+      onProgress?.(progress)
+      if (!active && progress >= 100) {
+        onReady?.()
+      }
+    })
+    return () => window.cancelAnimationFrame(id)
   }, [progress, active, onProgress, onReady])
   return null
 }

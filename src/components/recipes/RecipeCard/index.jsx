@@ -86,7 +86,7 @@ export function RecipeCard({
       <div
         className={`relative overflow-hidden bg-[#1e1a18] ${
           featured
-            ? 'aspect-[16/11] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:max-h-[520px]'
+            ? 'aspect-[16/11] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[460px]'
             : 'aspect-[4/3]'
         }`}
       >
