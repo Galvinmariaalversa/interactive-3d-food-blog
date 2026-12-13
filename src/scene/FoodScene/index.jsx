@@ -60,16 +60,18 @@ export function FoodScene({
   pointerTargetRef,
   isMobile = false,
   reducedMotion = false,
+  active = true,
   onProgress,
   onReady,
 }) {
   return (
     <div className="h-full w-full">
       <Canvas
-        dpr={[1, isMobile ? 1.5 : 2]}
+        frameloop={active ? 'always' : 'demand'}
+        dpr={[1, isMobile ? 1.25 : 1.75]}
         camera={{ position: [0, 0.05, isMobile ? 10.6 : 8.2], fov: 36, near: 0.1, far: 45 }}
         gl={{
-          antialias: true,
+          antialias: !isMobile,
           alpha: false,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,

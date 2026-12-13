@@ -35,12 +35,26 @@ export function Hero({
 
   const [activeStage, setActiveStage] = useState(0)
   const [scrollProgress, setScrollProgress] = useState(0)
+  const [heroInView, setHeroInView] = useState(true)
   const [isTourPlaying, setIsTourPlaying] = useState(false)
+  const lastProgressRef = useRef(0)
   const [hasWebGL] = useState(() => checkWebGLSupport())
 
   const { isMobile } = useViewport()
   const reducedMotion = usePrefersReducedMotion()
   const { targetRef: pointerTargetRef } = useParallax(!isMobile && !reducedMotion)
+
+  // Pause WebGL render loop whenever hero is scrolled out of view (major mobile battery & scroll win)
+  useEffect(() => {
+    const el = wrapperRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0.01 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     if (!hasWebGL) {
@@ -87,7 +101,11 @@ export function Hero({
           onStageChange?.(stage)
         },
         onProgressUpdate: (p) => {
-          setScrollProgress(p)
+          // Throttle React re-renders during scroll while keeping DOM transform scrubbing at 60 FPS
+          if (Math.abs(p - lastProgressRef.current) >= 0.03 || p < 0.02 || p > 0.98) {
+            lastProgressRef.current = p
+            setScrollProgress(p)
+          }
           // Directly drive DOM opacity & transform for 60fps butter-smooth scrubbing
           if (introGroupRef.current) {
             introGroupRef.current.style.opacity = String(scrollState.heroTextOpacity)
@@ -230,6 +248,7 @@ export function Hero({
             pointerTargetRef={pointerTargetRef}
             isMobile={isMobile}
             reducedMotion={reducedMotion}
+            active={heroInView}
             onProgress={onProgress}
             onReady={onReady}
           />

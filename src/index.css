@@ -23,6 +23,11 @@
     color: var(--color-cream);
     overflow-x: clip;
   }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
 }
 
 .font-editorial {

@@ -254,7 +254,7 @@ export function FloatingIngredients({
   )
 
   // Procedural Parmesan flake particle buffers
-  const flakeCount = isMobile ? 45 : 130
+  const flakeCount = isMobile ? 28 : 130
   const flakeData = useMemo(() => {
     const positions = new Float32Array(flakeCount * 3)
     const speeds = new Float32Array(flakeCount)
@@ -270,7 +270,7 @@ export function FloatingIngredients({
   }, [flakeCount, isMobile])
 
   // Procedural Spice / Pepper / Golden dust particle buffers
-  const spiceCount = isMobile ? 35 : 95
+  const spiceCount = isMobile ? 22 : 95
   const spiceData = useMemo(() => {
     const positions = new Float32Array(spiceCount * 3)
     const phases = new Float32Array(spiceCount)
@@ -286,8 +286,8 @@ export function FloatingIngredients({
   // Steam wisps above the skillet (visible mainly in Stage 3 & Stage 4)
   const steamWisps = useMemo(
     () =>
-      Array.from({ length: isMobile ? 5 : 9 }, (_, i) => ({
-        xOffset: (i - (isMobile ? 2 : 4)) * 0.28 + (Math.random() - 0.5) * 0.18,
+      Array.from({ length: isMobile ? 4 : 9 }, (_, i) => ({
+        xOffset: (i - (isMobile ? 1.5 : 4)) * 0.28 + (Math.random() - 0.5) * 0.18,
         speed: 0.32 + Math.random() * 0.22,
         phase: Math.random() * 4.0,
         scale: 1.15 + Math.random() * 0.9,

@@ -1,11 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Navbar } from './components/Navbar'
 import { Hero } from './components/Hero'
 import { LoadingScreen } from './components/LoadingScreen'
-import { RecipesSection } from './components/sections/RecipesSection'
-import { StoriesSection } from './components/sections/StoriesSection'
-import { TipsSection } from './components/sections/TipsSection'
-import { AboutSection } from './components/sections/AboutSection'
 import { SectionTransition } from './components/shared/SectionTransition'
 import {
   SearchOverlay,
@@ -14,6 +10,20 @@ import {
 import { RecipeDetails } from './components/recipes/RecipeDetails'
 import { StoryArticle } from './components/stories/StoryArticle'
 import { usePrefersReducedMotion } from './hooks/useParallax'
+
+// Code-split below-the-fold sections so mobile boots faster while keeping the live 3D hero immediate
+const RecipesSection = lazy(() =>
+  import('./components/sections/RecipesSection').then((m) => ({ default: m.RecipesSection }))
+)
+const StoriesSection = lazy(() =>
+  import('./components/sections/StoriesSection').then((m) => ({ default: m.StoriesSection }))
+)
+const TipsSection = lazy(() =>
+  import('./components/sections/TipsSection').then((m) => ({ default: m.TipsSection }))
+)
+const AboutSection = lazy(() =>
+  import('./components/sections/AboutSection').then((m) => ({ default: m.AboutSection }))
+)
 
 const SECTION_IDS = ['hero', 'recipes', 'stories', 'tips', 'about']
 
@@ -123,18 +133,20 @@ export default function App() {
         scrollToSectionRef={scrollToSectionRef}
       />
 
-      {/* Seamless Editorial Continuation Sections */}
-      <SectionTransition from="#292624" to="#241F1C" accent />
-      <RecipesSection reducedMotion={reducedMotion} />
+      {/* Seamless Editorial Continuation Sections (lazy-loaded for faster mobile startup) */}
+      <Suspense fallback={<div className="min-h-[360px] bg-[#241F1C]" />}>
+        <SectionTransition from="#292624" to="#241F1C" accent />
+        <RecipesSection reducedMotion={reducedMotion} />
 
-      <SectionTransition from="#241F1C" to="#2D241E" accent />
-      <StoriesSection reducedMotion={reducedMotion} />
+        <SectionTransition from="#241F1C" to="#2D241E" accent />
+        <StoriesSection reducedMotion={reducedMotion} />
 
-      <SectionTransition from="#2D241E" to="#221E1B" accent />
-      <TipsSection reducedMotion={reducedMotion} />
+        <SectionTransition from="#2D241E" to="#221E1B" accent />
+        <TipsSection reducedMotion={reducedMotion} />
 
-      <SectionTransition from="#221E1B" to="#2B221B" accent />
-      <AboutSection reducedMotion={reducedMotion} />
+        <SectionTransition from="#221E1B" to="#2B221B" accent />
+        <AboutSection reducedMotion={reducedMotion} />
+      </Suspense>
 
       {/* Existing Lightweight Overlays */}
       <SearchOverlay
