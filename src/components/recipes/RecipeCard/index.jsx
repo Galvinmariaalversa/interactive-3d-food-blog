@@ -86,7 +86,7 @@ export function RecipeCard({
       <div
         className={`relative overflow-hidden bg-[#1e1a18] ${
           featured
-            ? 'aspect-[4/3] lg:aspect-auto lg:h-full lg:max-h-[520px]'
+            ? 'aspect-[16/11] sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:max-h-[520px]'
             : 'aspect-[4/3]'
         }`}
       >
@@ -128,7 +128,7 @@ export function RecipeCard({
       {/* Content */}
       <div
         className={`flex flex-1 flex-col justify-between ${
-          featured ? 'p-6 sm:p-8 lg:p-9' : 'p-6'
+          featured ? 'p-5 sm:p-8 lg:p-9' : 'p-5 sm:p-6'
         }`}
       >
         <div>
@@ -149,9 +149,9 @@ export function RecipeCard({
           </div>
 
           <h3
-            className={`mt-3.5 font-editorial font-bold tracking-tight text-[#F8F1E7] transition-colors duration-200 group-hover:text-[#F28C45] ${
+            className={`mt-3 font-editorial font-bold tracking-tight text-[#F8F1E7] transition-colors duration-200 group-hover:text-[#F28C45] ${
               featured
-                ? 'text-3xl sm:text-[2.35rem] leading-[1.1]'
+                ? 'text-[1.85rem] sm:text-[2.35rem] leading-[1.12]'
                 : 'text-xl sm:text-[1.35rem] leading-snug'
             }`}
           >
@@ -169,31 +169,31 @@ export function RecipeCard({
           {featured && (
             <div className="mt-5 space-y-4">
               {/* Quick stat tiles */}
-              <div className="grid grid-cols-3 gap-2.5">
-                <div className="rounded-xl border border-[#F8F1E7]/10 bg-[#241F1C]/65 px-3 py-2.5">
-                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#DCC8AD]/65">
-                    <Clock className="h-3 w-3 text-[#F28C45]" />
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div className="rounded-xl border border-[#F8F1E7]/10 bg-[#241F1C]/65 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                  <p className="flex items-center gap-1 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-[#DCC8AD]/65">
+                    <Clock className="h-3 w-3 shrink-0 text-[#F28C45]" />
                     Time
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#F8F1E7]">
+                  <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#F8F1E7]">
                     {recipe.duration}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#F8F1E7]/10 bg-[#241F1C]/65 px-3 py-2.5">
-                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#DCC8AD]/65">
-                    <Users className="h-3 w-3 text-[#72913A]" />
+                <div className="rounded-xl border border-[#F8F1E7]/10 bg-[#241F1C]/65 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                  <p className="flex items-center gap-1 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-[#DCC8AD]/65">
+                    <Users className="h-3 w-3 shrink-0 text-[#72913A]" />
                     Yield
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#F8F1E7]">
+                  <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#F8F1E7]">
                     {recipe.servings} plates
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#F8F1E7]/10 bg-[#241F1C]/65 px-3 py-2.5">
-                  <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#DCC8AD]/65">
-                    <Flame className="h-3 w-3 text-[#F28C45]" />
+                <div className="rounded-xl border border-[#F8F1E7]/10 bg-[#241F1C]/65 px-2.5 py-2 sm:px-3 sm:py-2.5">
+                  <p className="flex items-center gap-1 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.14em] text-[#DCC8AD]/65">
+                    <Flame className="h-3 w-3 shrink-0 text-[#F28C45]" />
                     Style
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#F8F1E7]">
+                  <p className="mt-0.5 text-xs sm:text-sm font-semibold text-[#F8F1E7]">
                     Skillet
                   </p>
                 </div>
@@ -267,7 +267,7 @@ export function RecipeCard({
                             >
                               {done && <Check className="h-2.5 w-2.5" strokeWidth={3} />}
                             </span>
-                            <span className="truncate">{item}</span>
+                            <span className="leading-snug sm:truncate">{item}</span>
                           </button>
                         </li>
                       )
@@ -300,8 +300,8 @@ export function RecipeCard({
 
         {/* Footer CTA */}
         <div
-          className={`flex items-center justify-between border-t border-[#F8F1E7]/10 ${
-            featured ? 'mt-6 pt-4' : 'mt-6 pt-4'
+          className={`flex flex-wrap items-center justify-between gap-3 border-t border-[#F8F1E7]/10 ${
+            featured ? 'mt-5 pt-4 sm:mt-6' : 'mt-6 pt-4'
           }`}
         >
           {featured ? (
@@ -311,7 +311,7 @@ export function RecipeCard({
                 e.stopPropagation()
                 onSelect?.(recipe)
               }}
-              className="group/btn inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F28C45] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F1E7] shadow-[0_8px_22px_rgba(242,140,69,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#f59a5a]"
+              className="group/btn inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F28C45] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F1E7] shadow-[0_8px_22px_rgba(242,140,69,0.28)] transition-all hover:-translate-y-0.5 hover:bg-[#f59a5a] sm:w-auto sm:py-2.5"
             >
               <span>Open Full Recipe</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />

@@ -145,9 +145,9 @@ export function TipsSection({ reducedMotion = false }) {
                 }}
               />
 
-              {/* Main visual stage */}
-              <div className="relative overflow-hidden rounded-3xl border border-[#F8F1E7]/12 bg-[#1a1613] shadow-[0_28px_70px_rgba(0,0,0,0.48)]">
-                <div className="aspect-[4/3] w-full overflow-hidden">
+              {/* Main visual stage — photo cleanly separated from readable caption panel */}
+              <div className="relative overflow-hidden rounded-3xl border border-[#F8F1E7]/12 bg-[#211B18] shadow-[0_28px_70px_rgba(0,0,0,0.48)]">
+                <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-[#1a1613]">
                   <img
                     key={technique.id}
                     src={technique.visual}
@@ -156,27 +156,32 @@ export function TipsSection({ reducedMotion = false }) {
                     decoding="async"
                     className="h-full w-full object-cover transition-all duration-700 ease-out"
                   />
-                </div>
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1E1916]/85 via-transparent to-[#1E1916]/15" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#211B18] to-transparent" />
 
-                {/* Lightweight CSS steam wisps when technique involves heat */}
-                {technique.hasSteam && !reducedMotion && (
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-20 flex justify-center gap-6 opacity-50">
-                    <span className="h-24 w-12 rounded-full bg-[#FFF5E8]/20 blur-xl animate-pulse" />
-                    <span className="h-28 w-14 rounded-full bg-[#FFF5E8]/18 blur-xl animate-pulse [animation-delay:0.6s]" />
-                    <span className="h-20 w-10 rounded-full bg-[#FFF5E8]/15 blur-xl animate-pulse [animation-delay:1.2s]" />
-                  </div>
-                )}
+                  {/* Lightweight CSS steam wisps when technique involves heat */}
+                  {technique.hasSteam && !reducedMotion && (
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center gap-6 opacity-50">
+                      <span className="h-24 w-12 rounded-full bg-[#FFF5E8]/20 blur-xl animate-pulse" />
+                      <span className="h-28 w-14 rounded-full bg-[#FFF5E8]/18 blur-xl animate-pulse [animation-delay:0.6s]" />
+                      <span className="h-20 w-10 rounded-full bg-[#FFF5E8]/15 blur-xl animate-pulse [animation-delay:1.2s]" />
+                    </div>
+                  )}
 
-                {/* Caption overlay */}
-                <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7">
-                  <span className="inline-block rounded-full border border-[#F8F1E7]/20 bg-[#292624]/80 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F28C45] backdrop-blur-sm">
-                    Active Step {activeStep + 1} / {technique.steps.length}
+                  {/* Active step pill neatly docked top-left over dark vignette */}
+                  <span className="absolute left-4 top-4 rounded-full border border-[#F8F1E7]/20 bg-[#1a1613]/85 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#F28C45] backdrop-blur-sm">
+                    Step {activeStep + 1} / {technique.steps.length}
                   </span>
-                  <h3 className="mt-2.5 font-editorial text-2xl font-bold text-[#F8F1E7]">
+                </div>
+
+                {/* High-contrast editorial caption panel BELOW the image */}
+                <div className="border-t border-[#F8F1E7]/8 bg-[#211B18] p-5 sm:p-7">
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#72913A]">
+                    {technique.title}
+                  </p>
+                  <h3 className="mt-1.5 font-editorial text-xl font-bold text-[#F8F1E7] sm:text-2xl">
                     {technique.steps[activeStep]?.label}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#DCC8AD]/90">
+                  <p className="mt-2 text-sm leading-relaxed text-[#DCC8AD]/92">
                     {technique.steps[activeStep]?.detail}
                   </p>
                 </div>
