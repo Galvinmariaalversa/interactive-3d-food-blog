@@ -11,6 +11,8 @@ import {
   SearchOverlay,
   SubscribeModal,
 } from './components/Overlays'
+import { RecipeDetails } from './components/recipes/RecipeDetails'
+import { StoryArticle } from './components/stories/StoryArticle'
 import { usePrefersReducedMotion } from './hooks/useParallax'
 
 const SECTION_IDS = ['hero', 'recipes', 'stories', 'tips', 'about']
@@ -23,6 +25,8 @@ export default function App() {
 
   const [searchOpen, setSearchOpen] = useState(false)
   const [subscribeOpen, setSubscribeOpen] = useState(false)
+  const [searchRecipe, setSearchRecipe] = useState(null)
+  const [searchStory, setSearchStory] = useState(null)
 
   const scrollToStageRef = useRef(null)
   const scrollToSectionRef = useRef(null)
@@ -133,8 +137,23 @@ export default function App() {
       <AboutSection reducedMotion={reducedMotion} />
 
       {/* Existing Lightweight Overlays */}
-      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SearchOverlay
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectRecipe={setSearchRecipe}
+        onSelectStory={setSearchStory}
+      />
       <SubscribeModal open={subscribeOpen} onClose={() => setSubscribeOpen(false)} />
+
+      {/* Direct modals opened from Search results */}
+      <RecipeDetails
+        recipe={searchRecipe}
+        onClose={() => setSearchRecipe(null)}
+      />
+      <StoryArticle
+        story={searchStory}
+        onClose={() => setSearchStory(null)}
+      />
     </main>
   )
 }

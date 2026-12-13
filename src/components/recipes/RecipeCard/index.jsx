@@ -21,11 +21,14 @@ export function RecipeCard({
   onSelect,
   featured = false,
   reducedMotion = false,
+  isSaved = false,
+  onToggleSave,
 }) {
   const cardRef = useRef(null)
   const [activeTab, setActiveTab] = useState('ingredients')
   const [checkedPreview, setCheckedPreview] = useState({})
-  const [saved, setSaved] = useState(false)
+  const [localSaved, setLocalSaved] = useState(false)
+  const saved = onToggleSave ? isSaved : localSaved
 
   const handlePointerMove = (e) => {
     if (reducedMotion || e.pointerType !== 'mouse' || !cardRef.current) return
@@ -106,7 +109,11 @@ export function RecipeCard({
           aria-pressed={saved}
           onClick={(e) => {
             e.stopPropagation()
-            setSaved((s) => !s)
+            if (onToggleSave) {
+              onToggleSave(recipe.id)
+            } else {
+              setLocalSaved((s) => !s)
+            }
           }}
           className={`absolute right-4 top-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border backdrop-blur-sm transition-all duration-200 hover:scale-110 active:scale-95 ${
             saved

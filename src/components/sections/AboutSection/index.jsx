@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Leaf, Flame, Sparkles, UtensilsCrossed, ChefHat } from 'lucide-react'
+import { Leaf, Flame, Sparkles, UtensilsCrossed, ChefHat, ArrowUp } from 'lucide-react'
 import { NewsletterForm } from '../../shared/NewsletterForm'
 import { FloatingIngredient } from '../../shared/FloatingIngredient'
 
@@ -215,7 +215,18 @@ export function AboutSection({ reducedMotion = false }) {
             </a>
           </nav>
 
-          <p>© {new Date().getFullYear()} FoodBlog — Demo Culinary Showcase.</p>
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll back to top"
+              className="group inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F8F1E7]/16 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#DCC8AD] transition-colors hover:border-[#F28C45] hover:text-[#F28C45]"
+            >
+              <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
+              Back to Top
+            </button>
+            <p>© {new Date().getFullYear()} FoodBlog</p>
+          </div>
         </footer>
       </div>
     </section>

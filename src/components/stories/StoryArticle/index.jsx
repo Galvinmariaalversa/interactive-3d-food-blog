@@ -1,12 +1,16 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X, BookOpen, Quote } from 'lucide-react'
+import { X, BookOpen, Quote, ArrowRight } from 'lucide-react'
 
-export function StoryArticle({ story, onClose }) {
+export function StoryArticle({ story, onClose, onNextStory, nextStoryTitle }) {
   const closeBtnRef = useRef(null)
+  const scrollRef = useRef(null)
+  const [readProgress, setReadProgress] = useState(0)
 
   useEffect(() => {
     if (!story) return
+    setReadProgress(0)
+    if (scrollRef.current) scrollRef.current.scrollTop = 0
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeBtnRef.current?.focus()
@@ -23,6 +27,13 @@ export function StoryArticle({ story, onClose }) {
 
   if (!story) return null
 
+  const handleScroll = () => {
+    const el = scrollRef.current
+    if (!el) return
+    const maxScroll = el.scrollHeight - el.clientHeight
+    setReadProgress(maxScroll > 0 ? Math.min(100, (el.scrollTop / maxScroll) * 100) : 100)
+  }
+
   return createPortal(
     <div
       role="dialog"
@@ -33,10 +44,20 @@ export function StoryArticle({ story, onClose }) {
       onClick={onClose}
     >
       <article
+        ref={scrollRef}
+        onScroll={handleScroll}
         data-lenis-prevent
         className="relative max-h-[90svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl border border-[#F8F1E7]/14 bg-[#26201C] shadow-[0_32px_85px_rgba(0,0,0,0.65)]"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Reading progress bar */}
+        <div className="sticky top-0 z-40 h-[3px] w-full bg-[#F8F1E7]/8">
+          <div
+            className="h-full bg-[#F28C45] transition-all duration-150 ease-out"
+            style={{ width: `${readProgress}%` }}
+          />
+        </div>
+
         <div className="sticky top-0 z-30 flex justify-end p-3 -mb-14 pointer-events-none">
           <button
             ref={closeBtnRef}
@@ -92,7 +113,7 @@ export function StoryArticle({ story, onClose }) {
             ))}
           </div>
 
-          <div className="border-t border-[#F8F1E7]/10 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#F8F1E7]/10 pt-6">
             <button
               type="button"
               onClick={onClose}
@@ -100,6 +121,19 @@ export function StoryArticle({ story, onClose }) {
             >
               Back to Stories
             </button>
+
+            {onNextStory && (
+              <button
+                type="button"
+                onClick={onNextStory}
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#F28C45] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F1E7] shadow-[0_8px_22px_rgba(242,140,69,0.28)] transition-all hover:bg-[#f59a5a]"
+              >
+                <span className="max-w-[180px] truncate">
+                  Next: {nextStoryTitle || 'Story'}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </button>
+            )}
           </div>
         </div>
       </article>

@@ -1,7 +1,9 @@
-import { Check } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 
 export function CookingTechnique({ technique, activeStep, onSelectStep }) {
   const progressPct = ((activeStep + 1) / technique.steps.length) * 100
+  const canPrev = activeStep > 0
+  const canNext = activeStep < technique.steps.length - 1
 
   return (
     <div className="mt-8 space-y-5">
@@ -79,6 +81,28 @@ export function CookingTechnique({ technique, activeStep, onSelectStep }) {
           )
         })}
       </ol>
+
+      {/* Step navigation controls */}
+      <div className="flex items-center justify-between pt-2">
+        <button
+          type="button"
+          disabled={!canPrev}
+          onClick={() => onSelectStep?.(Math.max(0, activeStep - 1))}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F8F1E7]/16 px-4 py-2 text-xs font-semibold text-[#F8F1E7]/85 transition-colors hover:border-[#F28C45] hover:text-[#F28C45] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          <ChevronLeft className="h-3.5 w-3.5" />
+          Previous
+        </button>
+        <button
+          type="button"
+          disabled={!canNext}
+          onClick={() => onSelectStep?.(Math.min(technique.steps.length - 1, activeStep + 1))}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#F28C45] px-5 py-2 text-xs font-semibold text-[#F8F1E7] shadow-[0_8px_20px_rgba(242,140,69,0.28)] transition-colors hover:bg-[#f59a5a] disabled:cursor-not-allowed disabled:opacity-35"
+        >
+          Next Step
+          <ChevronRight className="h-3.5 w-3.5" />
+        </button>
+      </div>
     </div>
   )
 }

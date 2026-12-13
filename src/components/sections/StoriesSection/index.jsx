@@ -230,7 +230,18 @@ export function StoriesSection({ reducedMotion = false }) {
       </div>
 
       {/* Editorial Article Modal */}
-      <StoryArticle story={activeStory} onClose={() => setActiveStory(null)} />
+      {(() => {
+        const idx = activeStory ? STORIES.findIndex((s) => s.id === activeStory.id) : -1
+        const nextStory = idx >= 0 ? STORIES[(idx + 1) % STORIES.length] : null
+        return (
+          <StoryArticle
+            story={activeStory}
+            onClose={() => setActiveStory(null)}
+            onNextStory={nextStory ? () => setActiveStory(nextStory) : undefined}
+            nextStoryTitle={nextStory?.title}
+          />
+        )
+      })()}
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Heart } from 'lucide-react'
 import { RECIPES, RECIPE_CATEGORIES } from '../../../data/recipes'
 import { RecipeCard } from '../../recipes/RecipeCard'
 import { RecipeDetails } from '../../recipes/RecipeDetails'
@@ -8,17 +9,45 @@ import { FloatingIngredient } from '../../shared/FloatingIngredient'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const SAVED_STORAGE_KEY = 'foodblog_saved_recipes_v1'
+
 export function RecipesSection({ reducedMotion = false }) {
   const sectionRef = useRef(null)
   const [activeCategory, setActiveCategory] = useState('All Recipes')
   const [selectedRecipe, setSelectedRecipe] = useState(null)
+  const [savedIds, setSavedIds] = useState(() => {
+    if (typeof window === 'undefined') return []
+    try {
+      const raw = window.localStorage.getItem(SAVED_STORAGE_KEY)
+      return raw ? JSON.parse(raw) : []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SAVED_STORAGE_KEY, JSON.stringify(savedIds))
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [savedIds])
+
+  const handleToggleSave = (recipeId) => {
+    setSavedIds((prev) =>
+      prev.includes(recipeId) ? prev.filter((id) => id !== recipeId) : [...prev, recipeId]
+    )
+  }
 
   const filteredRecipes = useMemo(() => {
+    if (activeCategory === 'Saved') {
+      return RECIPES.filter((r) => savedIds.includes(r.id))
+    }
     if (activeCategory === 'All Recipes') return RECIPES
     return RECIPES.filter(
       (r) => r.category === activeCategory || r.tags?.includes(activeCategory)
     )
-  }, [activeCategory])
+  }, [activeCategory, savedIds])
 
   const featuredRecipe =
     activeCategory === 'All Recipes'
@@ -153,6 +182,27 @@ export function RecipesSection({ reducedMotion = false }) {
               </button>
             )
           })}
+
+          {/* Persistent Saved / Bookmarks filter tab */}
+          <button
+            role="tab"
+            type="button"
+            aria-selected={activeCategory === 'Saved'}
+            onClick={() => setActiveCategory('Saved')}
+            className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-5 py-2.5 text-[13px] font-medium transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F28C45] ${
+              activeCategory === 'Saved'
+                ? 'border-[#F28C45] bg-[#F28C45] text-[#F8F1E7] shadow-[0_8px_22px_rgba(242,140,69,0.3)]'
+                : 'border-[#F8F1E7]/14 bg-[#30251F]/40 text-[#F8F1E7]/78 hover:border-[#F28C45]/50 hover:text-[#F8F1E7]'
+            }`}
+          >
+            <Heart className={`h-3.5 w-3.5 ${savedIds.length > 0 ? 'fill-current' : ''}`} />
+            <span>Saved</span>
+            {savedIds.length > 0 && (
+              <span className="rounded-full bg-[#241F1C]/45 px-2 py-0.5 text-[11px] font-semibold tabular-nums">
+                {savedIds.length}
+              </span>
+            )}
+          </button>
         </div>
 
         {/* Featured Recipe Showcase */}
@@ -163,22 +213,46 @@ export function RecipesSection({ reducedMotion = false }) {
               featured
               onSelect={setSelectedRecipe}
               reducedMotion={reducedMotion}
+              isSaved={savedIds.includes(featuredRecipe.id)}
+              onToggleSave={handleToggleSave}
             />
           </div>
         )}
 
-        {/* Responsive Recipe Grid */}
-        <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {gridRecipes.map((recipe) => (
-            <div key={recipe.id} className="recipe-grid-item flex">
-              <RecipeCard
-                recipe={recipe}
-                onSelect={setSelectedRecipe}
-                reducedMotion={reducedMotion}
-              />
-            </div>
-          ))}
-        </div>
+        {/* Empty state when Saved tab has no bookmarked recipes yet */}
+        {activeCategory === 'Saved' && filteredRecipes.length === 0 ? (
+          <div className="mt-12 rounded-2xl border border-[#F8F1E7]/10 bg-[#30251F]/35 px-6 py-16 text-center">
+            <Heart className="mx-auto h-8 w-8 text-[#F28C45]/60" />
+            <p className="mt-4 font-editorial text-2xl font-bold text-[#F8F1E7]">
+              No saved recipes yet
+            </p>
+            <p className="mx-auto mt-2 max-w-md text-sm text-[#DCC8AD]/75">
+              Tap the heart icon on any dish to bookmark it here for easy access.
+            </p>
+            <button
+              type="button"
+              onClick={() => setActiveCategory('All Recipes')}
+              className="mt-6 cursor-pointer rounded-full bg-[#F28C45] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#F8F1E7] hover:bg-[#f59a5a]"
+            >
+              Browse All Recipes
+            </button>
+          </div>
+        ) : (
+          /* Responsive Recipe Grid */
+          <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            {gridRecipes.map((recipe) => (
+              <div key={recipe.id} className="recipe-grid-item flex">
+                <RecipeCard
+                  recipe={recipe}
+                  onSelect={setSelectedRecipe}
+                  reducedMotion={reducedMotion}
+                  isSaved={savedIds.includes(recipe.id)}
+                  onToggleSave={handleToggleSave}
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Interactive Recipe Details Modal */}

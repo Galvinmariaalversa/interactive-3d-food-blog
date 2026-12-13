@@ -1,121 +1,190 @@
-import { useEffect, useState } from 'react'
-import { X, Search, Mail, Check, Play, Clock, Flame } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { X, Search, Mail, Check, Play, Clock, Flame, BookOpen, ArrowUpRight } from 'lucide-react'
+import { RECIPES } from '../../data/recipes'
+import { STORIES } from '../../data/stories'
 
-const SAMPLE_RECIPES = [
-  {
-    title: 'Sunlit Cherry Tomato Spaghetti',
-    category: 'Pasta',
-    time: '20 min',
-    level: 'Easy',
-  },
-  {
-    title: 'Brown-Butter Basil Gnocchi',
-    category: 'Comfort',
-    time: '30 min',
-    level: 'Medium',
-  },
-  {
-    title: 'Charred Garlic & Chili Oil Noodles',
-    category: 'Quick Dinner',
-    time: '15 min',
-    level: 'Easy',
-  },
-  {
-    title: 'Aged Parmigiano Risotto',
-    category: 'Classic',
-    time: '35 min',
-    level: 'Medium',
-  },
-]
-
-export function SearchOverlay({ open, onClose }) {
+export function SearchOverlay({ open, onClose, onSelectRecipe, onSelectStory }) {
   const [query, setQuery] = useState('')
 
   useEffect(() => {
-    if (!open) return
+    if (!open) {
+      setQuery('')
+      return
+    }
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKey = (e) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKey)
+    }
   }, [open, onClose])
+
+  const trimmed = query.trim().toLowerCase()
+
+  const results = useMemo(() => {
+    if (!trimmed) return { recipes: [], stories: [] }
+    const recipes = RECIPES.filter(
+      (r) =>
+        r.title.toLowerCase().includes(trimmed) ||
+        r.category.toLowerCase().includes(trimmed) ||
+        r.subtitle.toLowerCase().includes(trimmed) ||
+        (r.tags || []).some((t) => t.toLowerCase().includes(trimmed))
+    )
+    const stories = STORIES.filter(
+      (s) =>
+        s.title.toLowerCase().includes(trimmed) ||
+        s.category.toLowerCase().includes(trimmed) ||
+        s.excerpt.toLowerCase().includes(trimmed)
+    )
+    return { recipes, stories }
+  }, [trimmed])
 
   if (!open) return null
 
-  const filtered = SAMPLE_RECIPES.filter(
-    (r) =>
-      r.title.toLowerCase().includes(query.toLowerCase()) ||
-      r.category.toLowerCase().includes(query.toLowerCase())
-  )
+  const totalMatches = results.recipes.length + results.stories.length
 
-  return (
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Search recipes"
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#181513]/75 px-4 pt-24 backdrop-blur-md"
+      aria-label="Search recipes and stories"
+      data-lenis-prevent
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-[#181513]/78 px-4 pt-24 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="editorial-glass w-full max-w-xl rounded-2xl p-6 shadow-2xl"
+        className="editorial-glass w-full max-w-xl overflow-hidden rounded-2xl p-5 shadow-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-3 border-b border-[#F8F1E7]/12 pb-4">
-          <Search className="h-5 w-5 text-[#F28C45]" />
+        {/* Always show only the clean search input until user types */}
+        <div className="flex items-center gap-3">
+          <Search className="h-5 w-5 shrink-0 text-[#F28C45]" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pasta, basil, garlic recipes..."
+            placeholder="Search recipes or stories..."
+            aria-label="Search recipes or stories"
             className="w-full bg-transparent text-base text-[#F8F1E7] placeholder:text-[#F8F1E7]/45 focus:outline-none"
           />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              className="shrink-0 cursor-pointer rounded-full px-2 py-1 text-[11px] font-medium text-[#DCC8AD]/70 transition-colors hover:bg-[#F8F1E7]/10 hover:text-[#F8F1E7]"
+            >
+              Clear
+            </button>
+          )}
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="rounded-full p-1.5 text-[#F8F1E7]/70 hover:bg-[#F8F1E7]/10 hover:text-[#F8F1E7]"
+            className="shrink-0 cursor-pointer rounded-full p-1.5 text-[#F8F1E7]/70 transition-colors hover:bg-[#F8F1E7]/10 hover:text-[#F8F1E7]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-4 space-y-2">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#F8F1E7]/50">
-            Featured Kitchen Index
-          </p>
-          {filtered.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[#F8F1E7]/55">
-              No recipes matched &ldquo;{query}&rdquo;.
-            </p>
-          ) : (
-            filtered.map((item) => (
-              <button
-                key={item.title}
-                type="button"
-                onClick={onClose}
-                className="flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left transition-colors hover:bg-[#F8F1E7]/8"
-              >
-                <div>
-                  <p className="font-editorial text-base font-semibold text-[#F8F1E7]">
-                    {item.title}
-                  </p>
-                  <p className="text-xs text-[#F8F1E7]/55">{item.category}</p>
-                </div>
-                <div className="flex items-center gap-3 text-xs text-[#F8F1E7]/65">
-                  <span className="flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-[#F28C45]" />
-                    {item.time}
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <Flame className="h-3.5 w-3.5 text-[#72913A]" />
-                    {item.level}
-                  </span>
-                </div>
-              </button>
-            ))
-          )}
-        </div>
+        {/* Results appear ONLY once the user actually searches */}
+        {trimmed.length > 0 && (
+          <div className="mt-4 max-h-[60vh] space-y-4 overflow-y-auto overscroll-contain border-t border-[#F8F1E7]/12 pt-4">
+            {totalMatches === 0 ? (
+              <p className="py-6 text-center text-sm text-[#F8F1E7]/58">
+                No recipes or stories matched &ldquo;{query.trim()}&rdquo;.
+              </p>
+            ) : (
+              <>
+                {results.recipes.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F28C45]">
+                      Recipes ({results.recipes.length})
+                    </p>
+                    {results.recipes.map((recipe) => (
+                      <button
+                        key={recipe.id}
+                        type="button"
+                        onClick={() => {
+                          onClose()
+                          onSelectRecipe?.(recipe)
+                        }}
+                        className="group flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#F8F1E7]/8"
+                      >
+                        <img
+                          src={recipe.image}
+                          alt=""
+                          className="h-12 w-12 shrink-0 rounded-lg object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-editorial text-base font-semibold text-[#F8F1E7] group-hover:text-[#F28C45]">
+                            {recipe.title}
+                          </p>
+                          <div className="mt-0.5 flex items-center gap-3 text-xs text-[#F8F1E7]/58">
+                            <span>{recipe.category}</span>
+                            <span className="inline-flex items-center gap-1">
+                              <Clock className="h-3 w-3 text-[#F28C45]" />
+                              {recipe.duration}
+                            </span>
+                            <span className="inline-flex items-center gap-1">
+                              <Flame className="h-3 w-3 text-[#72913A]" />
+                              {recipe.difficulty}
+                            </span>
+                          </div>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#F8F1E7]/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F28C45]" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {results.stories.length > 0 && (
+                  <div className="space-y-1.5">
+                    <p className="px-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#72913A]">
+                      Stories ({results.stories.length})
+                    </p>
+                    {results.stories.map((story) => (
+                      <button
+                        key={story.id}
+                        type="button"
+                        onClick={() => {
+                          onClose()
+                          onSelectStory?.(story)
+                        }}
+                        className="group flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-2.5 py-2.5 text-left transition-colors hover:bg-[#F8F1E7]/8"
+                      >
+                        <img
+                          src={story.image}
+                          alt=""
+                          className="h-12 w-12 shrink-0 rounded-lg object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate font-editorial text-base font-semibold text-[#F8F1E7] group-hover:text-[#F28C45]">
+                            {story.title}
+                          </p>
+                          <div className="mt-0.5 flex items-center gap-3 text-xs text-[#F8F1E7]/58">
+                            <span>{story.category}</span>
+                            <span className="inline-flex items-center gap-1">
+                              <BookOpen className="h-3 w-3 text-[#72913A]" />
+                              {story.readTime}
+                            </span>
+                          </div>
+                        </div>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-[#F8F1E7]/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F28C45]" />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        )}
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }
 
